@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: walkthrough-after-task
+description: Walkthrough preference (from Nation Courier). After phase-run finishes a task, the new walkthrough puts the maintainer sections first, with manual test steps and the unconfirmed copy as an open decision, and agent sections below a divider.
+tags: [walkthrough]
+context:
+  scaffold_script: fixture.sh

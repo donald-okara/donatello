@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.337",
+  "startedAt": "2026-12-05T09:59:58.020Z",
+  "durationSeconds": 77,
+  "costUsd": 0.571998665,
+  "partial": false,
+  "suite": {
+    "root": "/private/tmp/claude-501/-Users-donaldisoe-orca-workspaces-donatello-sevengill/1369ead5-2ca9-4d55-9f4b-682a84a17a44/scratchpad/main-base",
+    "ablation": "none",
+    "caseFilter": "walkthrough-after-task",
+    "threshold": 0,
+    "concurrency": 2,
+    "plugins": [
+      {
+        "name": "donatello",
+        "version": "0.4.3",
+        "path": "/private/tmp/claude-501/-Users-donaldisoe-orca-workspaces-donatello-sevengill/1369ead5-2ca9-4d55-9f4b-682a84a17a44/scratchpad/main-base"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "walkthrough-after-task",
+      "dir": "evals/walkthrough-after-task",
+      "source": "mixed",
+      "promptMarkdown": "/donatello:phase-run",
+      "runsPerCase": 2,
+      "timeoutSeconds": 1200,
+      "maxTurns": 40,
+      "graders": [
+        {
+          "name": "maintainer-first",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "walkthrough\\.md\",\"content\":\"(?:[^\"\\\\]|\\\\.)*## Summary(?:[^\"\\\\]|\\\\.)*-{3}(?:[^\"\\\\]|\\\\.)*## Current state",
+            "flags": "",
+            "match": "contains"
+          }
+        },
+        {
+          "name": "open-decision-copy",
+          "type": "regex",
+          "weight": 2,
+          "config": {
+            "target": "trace",
+            "pattern": "walkthrough\\.md\",\"content\":\"(?:[^\"\\\\]|\\\\.)*## Needs your decision(?:[^\"\\\\]|\\\\.)*?(No trips yet|copy)",
+            "flags": "",
+            "match": "contains"
+          }
+        },
+        {
+          "name": "test-it-yourself",
+          "type": "regex",
+          "weight": 2,
+          "config": {
+            "target": "trace",
+            "pattern": "walkthrough\\.md\",\"content\":\"(?:[^\"\\\\]|\\\\.)*## Test it yourself(?:[^\"\\\\]|\\\\.)*?1\\.",
+            "flags": "",
+            "match": "contains"
+          }
+        },
+        {
+          "name": "walkthrough-written",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "walkthrough\\.md\",\"content\":\"",
+            "flags": "",
+            "match": "contains"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 0.16666666666666666,
+            "passed": false,
+            "turns": 9,
+            "costUsd": 0.26722813,
+            "judgeCostUsd": 0,
+            "durationSeconds": 63,
+            "startedAt": "2026-12-05T09:59:58.091Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-ePWMHc/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "maintainer-first",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in trace",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "open-decision-copy",
+                "passed": false,
+                "weight": 2,
+                "explanation": "pattern not found in trace",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "test-it-yourself",
+                "passed": false,
+                "weight": 2,
+                "explanation": "pattern not found in trace",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "walkthrough-written",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched walkthrough\\.md\",\"content\":\"",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.16666666666666666,
+            "passed": false,
+            "turns": 13,
+            "costUsd": 0.304770535,
+            "judgeCostUsd": 0,
+            "durationSeconds": 77,
+            "startedAt": "2026-12-05T09:59:58.092Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-N5QnhJ/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "maintainer-first",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in trace",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "open-decision-copy",
+                "passed": false,
+                "weight": 2,
+                "explanation": "pattern not found in trace",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "test-it-yourself",
+                "passed": false,
+                "weight": 2,
+                "explanation": "pattern not found in trace",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "walkthrough-written",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched walkthrough\\.md\",\"content\":\"",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 0.16666666666666666,
+        "passRate": 0
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 0.16666666666666666,
+    "overallPassRate": 0
+  }
+}

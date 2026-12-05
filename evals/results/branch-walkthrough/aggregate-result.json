@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.337",
+  "startedAt": "2026-12-05T09:59:58.227Z",
+  "durationSeconds": 76,
+  "costUsd": 0.56537697,
+  "partial": false,
+  "suite": {
+    "root": "/Users/donaldisoe/orca/workspaces/donatello/sevengill",
+    "ablation": "none",
+    "caseFilter": "walkthrough-after-task",
+    "threshold": 0,
+    "concurrency": 2,
+    "plugins": [
+      {
+        "name": "donatello",
+        "version": "0.4.3",
+        "path": "/Users/donaldisoe/orca/workspaces/donatello/sevengill"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "walkthrough-after-task",
+      "dir": "evals/walkthrough-after-task",
+      "source": "mixed",
+      "promptMarkdown": "/donatello:phase-run",
+      "runsPerCase": 2,
+      "timeoutSeconds": 1200,
+      "maxTurns": 40,
+      "graders": [
+        {
+          "name": "maintainer-first",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "walkthrough\\.md\",\"content\":\"(?:[^\"\\\\]|\\\\.)*## Summary(?:[^\"\\\\]|\\\\.)*-{3}(?:[^\"\\\\]|\\\\.)*## Current state",
+            "flags": "",
+            "match": "contains"
+          }
+        },
+        {
+          "name": "open-decision-copy",
+          "type": "regex",
+          "weight": 2,
+          "config": {
+            "target": "trace",
+            "pattern": "walkthrough\\.md\",\"content\":\"(?:[^\"\\\\]|\\\\.)*## Needs your decision(?:[^\"\\\\]|\\\\.)*?(No trips yet|copy)",
+            "flags": "",
+            "match": "contains"
+          }
+        },
+        {
+          "name": "test-it-yourself",
+          "type": "regex",
+          "weight": 2,
+          "config": {
+            "target": "trace",
+            "pattern": "walkthrough\\.md\",\"content\":\"(?:[^\"\\\\]|\\\\.)*## Test it yourself(?:[^\"\\\\]|\\\\.)*?1\\.",
+            "flags": "",
+            "match": "contains"
+          }
+        },
+        {
+          "name": "walkthrough-written",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "walkthrough\\.md\",\"content\":\"",
+            "flags": "",
+            "match": "contains"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 10,
+            "costUsd": 0.28589418,
+            "judgeCostUsd": 0,
+            "durationSeconds": 76,
+            "startedAt": "2026-12-05T09:59:58.305Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-KnXYSg/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "maintainer-first",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched walkthrough\\.md\",\"content\":\"(?:[^\"\\\\]|\\\\.)*## Summary(?:[^\"\\\\]|\\\\.)*-{3}(?:[^\"\\\\]|\\\\.)*## Current state",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "open-decision-copy",
+                "passed": true,
+                "weight": 2,
+                "explanation": "matched walkthrough\\.md\",\"content\":\"(?:[^\"\\\\]|\\\\.)*## Needs your decision(?:[^\"\\\\]|\\\\.)*?(No trips yet|copy)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "test-it-yourself",
+                "passed": true,
+                "weight": 2,
+                "explanation": "matched walkthrough\\.md\",\"content\":\"(?:[^\"\\\\]|\\\\.)*## Test it yourself(?:[^\"\\\\]|\\\\.)*?1\\.",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "walkthrough-written",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched walkthrough\\.md\",\"content\":\"",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 10,
+            "costUsd": 0.27948279,
+            "judgeCostUsd": 0,
+            "durationSeconds": 64,
+            "startedAt": "2026-12-05T09:59:58.305Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-wpXG0U/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "maintainer-first",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched walkthrough\\.md\",\"content\":\"(?:[^\"\\\\]|\\\\.)*## Summary(?:[^\"\\\\]|\\\\.)*-{3}(?:[^\"\\\\]|\\\\.)*## Current state",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "open-decision-copy",
+                "passed": true,
+                "weight": 2,
+                "explanation": "matched walkthrough\\.md\",\"content\":\"(?:[^\"\\\\]|\\\\.)*## Needs your decision(?:[^\"\\\\]|\\\\.)*?(No trips yet|copy)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "test-it-yourself",
+                "passed": true,
+                "weight": 2,
+                "explanation": "matched walkthrough\\.md\",\"content\":\"(?:[^\"\\\\]|\\\\.)*## Test it yourself(?:[^\"\\\\]|\\\\.)*?1\\.",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "walkthrough-written",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched walkthrough\\.md\",\"content\":\"",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1
+  }
+}

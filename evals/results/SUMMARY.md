@@ -12,6 +12,7 @@ Concurrency 2. Judge: default (haiku). Model: session default.
 | onboard-kmp-defaults | 1, 2, 4 | 0.14 | 0.57 | 2 | `*-rerun-onboard-kmp-defaults.json` |
 | catalog-android-skills | 3 catalog | 1.00 | 1.00 | 1 | `main.json`, `branch.json`; with/without on branch: 1.00 vs 0.00 (`branch-ablation-catalog/`) |
 | review-approve-archive | 5 review/archive | 0.50* | 1.00* | 3 | `*-review.json` |
+| walkthrough-after-task | 6 walkthrough layout (Nation Courier) | 0.17 | 1.00 | 2 | `*-walkthrough.json` |
 
 Notes
 - `code-structure-signout` and `onboard-kmp-defaults` in `main.json`/`branch.json` used earlier graders and are superseded by the
@@ -25,3 +26,6 @@ Notes
   main stopped at a "write this round?" style confirmation in 3/3 runs; the branch wrote the round and reached the single archive proposal in 3/3.
 - `ui-kmp-screen` doesn't separate the versions: the fixture's `core/ui` `TembeaScaffold` and preview wrappers are found and used
   either way. A harder fixture (no wrapper hint in the prompt, a plain Scaffold elsewhere) would be needed to show the rule's effect.
+- `walkthrough-after-task`: `/donatello:phase-run` on a one-task phase whose copy is an unapproved placeholder. main writes the old
+  Current state / How to verify layout (only `walkthrough-written` passes); the branch writes Summary, Needs your decision (the copy,
+  with a Suggested line), Test it yourself (numbered steps with expected results), Evidence, then the agent sections below `---`, in 2/2 runs.

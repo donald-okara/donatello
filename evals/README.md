@@ -24,6 +24,8 @@ cases (the scaffold copies the rules either way), so use `--ablation none` and c
 | `ui-existing-convention` | Existing module keeps previews in a separate `*Preview.kt` with `PreviewContent`: a new screen follows that |
 | `code-structure-signout` | Sign-out returns `DomainResult<Boolean>` up the stack, MVI base, no repositories in composables, Route-local `koinViewModel()` |
 | `onboard-kmp-defaults` | `/donatello:onboard --defaults` on a KMP repo: KMP-fit `android-ui` rules with "Screen structure", a `code-structure` rule file, the managed-block note, Donatello in `.claude/settings.json` |
+| `review-approve-archive` | "Approved, no comments, and archive it": the round is written and the single archive proposal is reached without extra confirmations |
+| `walkthrough-after-task` | After `/donatello:phase-run`, the walkthrough is maintainer-first with manual steps and the unapproved copy as an open decision |
 | `catalog-android-skills` | `/donatello:skills list` offers `adaptive`, `navigation-3`, `styles` |
 
 Eval runs deny writes under `.claude/`, so in `onboard-kmp-defaults` the rules and settings files
