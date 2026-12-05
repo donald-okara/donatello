@@ -11,7 +11,7 @@ Set up the Donatello structure in the current project: `docs/` (preferences, arc
 
 **`--defaults`**: skip the interview and the approval step and write new files straight away from what the survey found. Even then: never change existing content, never replace an existing Donatello block, and skip plugin pruning and skill import (mention `/donatello:skills import` for later instead).
 
-**Never overwrite.** Existing files are left alone or changed only after showing a diff and getting a yes. The single exception is appending the Donatello block to an existing `CLAUDE.md`, which adds without changing anything.
+**Never overwrite.** Existing files are left alone or changed only after showing a diff and getting a yes. The exceptions are appending the Donatello block to an existing `CLAUDE.md` and adding missing Donatello keys to `.claude/settings.json` (step 6h), which add without changing anything.
 
 **Never duplicate.** If the project already documents something (architecture, current behavior, conventions), point to it instead of writing it again. A rule or fact should live in one file.
 
@@ -74,7 +74,8 @@ Show one compact proposal and wait for a yes or changes:
 - phase breakdown: phase 1 with its goal and rough tasks; later phases as one-liners (unless docs only)
 - newcomer mode: the conflicts kept from step 3, listed, and a choice of "docs only" or "docs + phase 1"
 - skill candidates, and the ones chosen with their scope (omit when none; see step 6g)
-- plugins to disable for this project (see step 6h)
+- Donatello in `.claude/settings.json` for teammates (see step 6h)
+- plugins to disable for this project (see step 6i)
 - every file you'll create, and every existing file you'll touch and how
 
 ## 6. Write
@@ -93,11 +94,14 @@ Show one compact proposal and wait for a yes or changes:
 - No `CLAUDE.md`: create it with `# <Project name>` and the block.
 - `CLAUDE.md` without the markers: append a blank line and the block at the end. Change nothing else.
 - `CLAUDE.md` with the markers: show a diff of the region between them and replace it only on approval. Never touch content outside the markers.
+- Lines inside the markers that aren't Donatello's (project rules, extra doc paths, a progress line) are the user's. Keep them in the diff, or offer to move project rules above the block; never drop them silently.
 
-**g. Skills** (skip with `--defaults`; runs before h, so pruning never proposes a plugin imported here). If the user chose none, skip this. Otherwise follow the import's Install section in `../skills/SKILL.md` for the chosen ids and scope, in this project. Its committed-file paths go into step 7.
+**g. Skills** (skip with `--defaults`; runs before i, so pruning never proposes a plugin imported here). If the user chose none, skip this. Otherwise follow the import's Install section in `../skills/SKILL.md` for the chosen ids and scope, in this project. Its committed-file paths go into step 7.
 
-**h. Plugin pruning** (skip with `--defaults`; after g). Run `claude plugin list --json` and take the enabled plugins. Never propose a plugin imported in step 6g, or any catalog plugin the Skills step listed as already present. Propose disabling the ones clearly irrelevant to this project's stack (e.g. web hosting, SEO, or marketing plugins in an Android app). Never propose `donatello` itself. For each one the user confirms, run `claude plugin disable <id> --scope local`; this writes `.claude/settings.local.json`, so it affects only this project and only this user. Make sure `.claude/settings.local.json` is listed in `.gitignore`.
+**h. Donatello for teammates** (runs with `--defaults` too; it only adds missing keys). So that a teammate who clones the repo is offered Donatello, add to `.claude/settings.json` (create it as `{}` if missing): `"donatello@donatello": true` in `enabledPlugins`, and a `donatello` entry in `extraKnownMarketplaces` with the `source` of the `donatello` entry in `~/.claude/plugins/known_marketplaces.json` (fallback `{"source": "github", "repo": "donald-okara/donatello"}`). Add only missing keys, keep everything else, and leave an invalid JSON file alone (say so). If the user only wants it for themselves, skip this; their user-level install already covers them.
+
+**i. Plugin pruning** (skip with `--defaults`; after g). Run `claude plugin list --json` and take the enabled plugins. Never propose a plugin imported in step 6g, or any catalog plugin the Skills step listed as already present. Propose disabling the ones clearly irrelevant to this project's stack (e.g. web hosting, SEO, or marketing plugins in an Android app). Never propose `donatello` itself. For each one the user confirms, run `claude plugin disable <id> --scope local`; this writes `.claude/settings.local.json`, so it affects only this project and only this user. Make sure `.claude/settings.local.json` is listed in `.gitignore`.
 
 ## 7. Wrap up
 
-Summarize what was created and changed in a few lines, add the import summary from `../skills/SKILL.md` (imported by scope, already present, failed with commands; with `--defaults`, just the `/donatello:skills import` pointer), name the next step (`/donatello:phase-run` to start phase 1's first task, or `/donatello:phase-new` when no phase 1 was written), in newcomer mode offer `/donatello:tour`, and offer to commit with `docs: onboard project to Donatello`. In newcomer mode, note that `CLAUDE.md` and `docs/` are shared, so a PR may suit better than a direct commit. Include the committed skill files from step 6g in that commit, plus the `.gitignore` lines added for "just me" imports (so the ignores are shared). Leave out the ignored "just me" skill folders and `.claude/settings.local.json`. Commit only if the user agrees.
+Summarize what was created and changed in a few lines, add the import summary from `../skills/SKILL.md` (imported by scope, already present, failed with commands; with `--defaults`, just the `/donatello:skills import` pointer), name the next step (`/donatello:phase-run` to start phase 1's first task, or `/donatello:phase-new` when no phase 1 was written), in newcomer mode offer `/donatello:tour`, and offer to commit with `docs: onboard project to Donatello`. In newcomer mode, note that `CLAUDE.md` and `docs/` are shared, so a PR may suit better than a direct commit. Include the committed skill files from step 6g in that commit, plus the `.gitignore` lines added for "just me" imports (so the ignores are shared). Include `.claude/settings.json` if step 6h changed it. Leave out the ignored "just me" skill folders and `.claude/settings.local.json`. Commit only if the user agrees.

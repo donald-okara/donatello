@@ -1,4 +1,5 @@
 <!-- donatello:start -->
+<!-- Managed by /donatello:onboard, which may replace everything up to donatello:end. Put project rules outside these markers. -->
 ## Spec workflow (Donatello plugin)
 - Preferences: @docs/preferences.md (file-specific rules live in .claude/rules/)
 - Models: plan and discuss in the main session; implement via donatello:implementer, review via donatello:reviewer, survey via donatello:scout
