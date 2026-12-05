@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: ui-kmp-screen
+description: Change 1. A Compose Multiplatform project with a core/ui Scaffold wrapper; the screen should use it with bars in its slots and core/ui previews.
+tags: [android-ui]
+context:
+  scaffold_script: fixture.sh

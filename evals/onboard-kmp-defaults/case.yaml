@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: onboard-kmp-defaults
+description: Changes 1, 2 and 4. /donatello:onboard --defaults on a KMP project should write KMP-fit android-ui rules with the Screen structure rule, a code-structure rule file, the managed-block note, and Donatello in .claude/settings.json for teammates.
+tags: [onboard]
+context:
+  scaffold_script: fixture.sh

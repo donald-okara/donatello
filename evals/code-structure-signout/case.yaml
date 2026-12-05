@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: code-structure-signout
+description: Change 2. Adding a sign-out action should return DomainResult<Boolean> all the way up, use the MVI base, keep repositories out of composables and get the ViewModel as a Route-local variable.
+tags: [code-structure]
+context:
+  scaffold_script: fixture.sh

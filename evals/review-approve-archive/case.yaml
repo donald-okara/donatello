@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: review-approve-archive
+description: Review/archive shrink. An approved, fully ticked phase should get its review round written and committed and reach the single archive proposal without stopping for extra confirmations.
+tags: [review]
+context:
+  scaffold_script: fixture.sh

@@ -1,0 +1,269 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.336",
+  "startedAt": "2026-12-05T09:46:03.651Z",
+  "durationSeconds": 324,
+  "costUsd": 1.42735445,
+  "partial": false,
+  "suite": {
+    "root": "/Users/donaldisoe/orca/workspaces/donatello/sevengill",
+    "ablation": "none",
+    "caseFilter": "onboard-kmp-defaults",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "donatello",
+        "version": "0.4.3",
+        "path": "/Users/donaldisoe/orca/workspaces/donatello/sevengill"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "onboard-kmp-defaults",
+      "dir": "evals/onboard-kmp-defaults",
+      "source": "mixed",
+      "promptMarkdown": "/donatello:onboard --defaults",
+      "runsPerCase": 2,
+      "timeoutSeconds": 1500,
+      "maxTurns": 80,
+      "graders": [
+        {
+          "name": "android-ui-rules",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "\"name\":\"Write\",\"input\":\\{\"file_path\":\"[^\"]*\\.claude/rules/android-ui\\.md\"",
+            "flags": "",
+            "match": "contains"
+          }
+        },
+        {
+          "name": "code-structure-rules",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "\\.claude/rules/code-structure\\.md\",\"content\":\"(?:[^\"\\\\]|\\\\.)*(DomainResult|result wrapper)",
+            "flags": "",
+            "match": "contains"
+          }
+        },
+        {
+          "name": "kmp-module-path",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "\\.claude/rules/android-ui\\.md\",\"content\":\"(?:[^\"\\\\]|\\\\.)*[^:]core/ui",
+            "flags": "",
+            "match": "contains"
+          }
+        },
+        {
+          "name": "managed-block-note",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": {
+              "source": "file",
+              "path": "CLAUDE.md"
+            },
+            "pattern": "project rules outside",
+            "flags": "i",
+            "match": "contains"
+          }
+        },
+        {
+          "name": "screen-structure-rule",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "\\.claude/rules/android-ui\\.md\",\"content\":\"(?:[^\"\\\\]|\\\\.)*Screen structure",
+            "flags": "",
+            "match": "contains"
+          }
+        },
+        {
+          "name": "teammate-marketplace",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "\\.claude/settings\\.json\",\"content\":\"(?:[^\"\\\\]|\\\\.)*donald-okara/donatello",
+            "flags": "",
+            "match": "contains"
+          }
+        },
+        {
+          "name": "teammate-settings",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "\\.claude/settings\\.json\",\"content\":\"(?:[^\"\\\\]|\\\\.)*donatello@donatello\\\\\"\\s*:\\s*true",
+            "flags": "",
+            "match": "contains"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 0.42857142857142855,
+            "passed": false,
+            "turns": 14,
+            "costUsd": 0.74401467,
+            "judgeCostUsd": 0,
+            "durationSeconds": 175,
+            "startedAt": "2026-12-05T09:46:03.686Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-N20jh5/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "android-ui-rules",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in trace",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "code-structure-rules",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in trace",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "kmp-module-path",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in trace",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "managed-block-note",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched project rules outside",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "screen-structure-rule",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in trace",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "teammate-marketplace",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched \\.claude/settings\\.json\",\"content\":\"(?:[^\"\\\\]|\\\\.)*donald-okara/donatello",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "teammate-settings",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched \\.claude/settings\\.json\",\"content\":\"(?:[^\"\\\\]|\\\\.)*donatello@donatello\\\\\"\\s*:\\s*true",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.7142857142857143,
+            "passed": false,
+            "turns": 16,
+            "costUsd": 0.68333978,
+            "judgeCostUsd": 0,
+            "durationSeconds": 149,
+            "startedAt": "2026-12-05T09:48:58.612Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-59UwHY/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "android-ui-rules",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched \"name\":\"Write\",\"input\":\\{\"file_path\":\"[^\"]*\\.claude/rules/android-ui\\.md\"",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "code-structure-rules",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched \\.claude/rules/code-structure\\.md\",\"content\":\"(?:[^\"\\\\]|\\\\.)*(DomainResult|result wrapper)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "kmp-module-path",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched \\.claude/rules/android-ui\\.md\",\"content\":\"(?:[^\"\\\\]|\\\\.)*[^:]core/ui",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "managed-block-note",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched project rules outside",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "screen-structure-rule",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched \\.claude/rules/android-ui\\.md\",\"content\":\"(?:[^\"\\\\]|\\\\.)*Screen structure",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "teammate-marketplace",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in trace",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "teammate-settings",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in trace",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 0.5714285714285714,
+        "passRate": 0
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 0.5714285714285714,
+    "overallPassRate": 0
+  }
+}

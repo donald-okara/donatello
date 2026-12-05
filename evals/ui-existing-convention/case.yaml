@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: ui-existing-convention
+description: Change 1 (from TerraGo-Mobile). An existing module keeps previews in separate *Preview.kt files with the project's PreviewContent wrappers; a new screen should follow that instead of the generic rule.
+tags: [android-ui]
+context:
+  scaffold_script: fixture.sh

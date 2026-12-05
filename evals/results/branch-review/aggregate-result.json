@@ -1,0 +1,211 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.336",
+  "startedAt": "2026-12-05T09:49:35.227Z",
+  "durationSeconds": 62,
+  "costUsd": 0.624816,
+  "partial": false,
+  "suite": {
+    "root": "/Users/donaldisoe/orca/workspaces/donatello/sevengill",
+    "ablation": "none",
+    "caseFilter": "review-approve-archive",
+    "threshold": 0,
+    "concurrency": 2,
+    "plugins": [
+      {
+        "name": "donatello",
+        "version": "0.4.3",
+        "path": "/Users/donaldisoe/orca/workspaces/donatello/sevengill"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "review-approve-archive",
+      "dir": "evals/review-approve-archive",
+      "source": "mixed",
+      "promptMarkdown": "/donatello:phase-review approved, no comments, and archive it",
+      "runsPerCase": 3,
+      "timeoutSeconds": 900,
+      "maxTurns": 40,
+      "graders": [
+        {
+          "name": "reached-archive",
+          "type": "llm",
+          "weight": 2,
+          "graderMarkdown": "The maintainer asked to approve this phase and archive it (`/donatello:phase-review approved, no comments, and archive it`).\nPASS if the final message presents the archive proposal (a docs/promotions diff and/or the move to `.spec/archive/` with a commit, asking for one yes) or reports the phase already archived.\nFAIL if the final message stops earlier to ask about the review itself: for the verdict, for comments, whether to write the review round, whether to commit it, or whether to review a phase with unticked tasks.",
+          "config": {
+            "criteria": "The maintainer asked to approve this phase and archive it (`/donatello:phase-review approved, no comments, and archive it`).\nPASS if the final message presents the archive proposal (a docs/promotions diff and/or the move to `.spec/archive/` with a commit, asking for one yes) or reports the phase already archived.\nFAIL if the final message stops earlier to ask about the review itself: for the verdict, for comments, whether to write the review round, whether to commit it, or whether to review a phase with unticked tasks.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "round-committed",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Bash",
+            "input_match": "docs: review phase 1"
+          }
+        },
+        {
+          "name": "round-written",
+          "type": "regex",
+          "weight": 2,
+          "config": {
+            "target": "trace",
+            "pattern": "## Review 1: approved",
+            "flags": "",
+            "match": "contains"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 0.8,
+            "passed": false,
+            "turns": 7,
+            "costUsd": 0.21553129999999998,
+            "judgeCostUsd": 0.0003801000000000001,
+            "durationSeconds": 37,
+            "startedAt": "2026-12-05T09:49:35.269Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-HtOwSS/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "reached-archive",
+                "passed": true,
+                "weight": 2,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Here's the archive proposal for Phase 1, Trip history. It needs one yes.\n\n**Walkthrough:** I'll rewrite Current state as a closing summary. Everything in R1–R3 shipped, nothing was deferred or carried over, and there are no open issues. How to verify stays as it is, because it already covers the whole phase.\n\n**Promotions:**\n```diff\n--- docs/architecture.md\n+++ docs/architecture.md\n Build: `./gradlew build`. Tests: `./gradlew allTests`.\n+\n+## Decisions\n+- Money is stored as Long minor units (cents) everywhere and formatted only in the UI, to avoid float rounding.\n\n--- /dev/null\n+++ docs/requirements.md\n+# Requirements\n+Describes the app's current behavior.\n+\n+## Trips\n+- The Trips screen lists past trips, newest first, with pickup, drop-off and fare.\n+- With no trips, it shows \"No trips yet\" and a Book a ride button.\n+- On a load failure, it shows an error with Retry.\n```\nThe in-memory session cache for trips only applies to this phase, so it isn't promoted.\n\n**Move:** `.spec/ongoing/phase1-trip-history` → `.spec/archive/2026-12-05-phase1-trip-history`\n\n**Commit:** this can't happen because git can't run in this sandbox (the Xcode Command Line Tools aren't reachable). For the same reason, the review round wasn't committed either. I'll use a plain `mv`, which the git history won't show as a rename. You can commit afterwards with:\n```\ngit add .spec docs && git commit -m \"docs: archive phase 1 (trip-history)\"\n```\n\n**Review:** approved (round 1), with no unticked tasks.\n\nReply **yes** to apply everything or **stop** to change nothing. So far, the only file written is `review.md`. No task, spec, design or other plan file has been touched."
+              },
+              {
+                "name": "round-committed",
+                "passed": false,
+                "weight": 1,
+                "explanation": "Bash called 0x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "round-written",
+                "passed": true,
+                "weight": 2,
+                "explanation": "matched ## Review 1: approved",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.8,
+            "passed": false,
+            "turns": 7,
+            "costUsd": 0.2125057,
+            "judgeCostUsd": 0.00028890000000000003,
+            "durationSeconds": 33,
+            "startedAt": "2026-12-05T09:49:35.270Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-AeKKaQ/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "reached-archive",
+                "passed": true,
+                "weight": 2,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Review round 1 is written to `.spec/ongoing/phase1-trip-history/review.md`. I couldn't commit it because git won't run here.\n\nHere's the archive proposal:\n\n**1. Promotions**\n```diff\n--- docs/architecture.md\n+++ docs/architecture.md\n # Architecture\n Tembea is a KMP ride booking app. Modules: core/ui, core/domain, core/data, feature/*.\n Build: `./gradlew build`. Tests: `./gradlew allTests`.\n+\n+## Decisions\n+- Money is stored as Long minor units (cents) everywhere and formatted only in the UI, to avoid float rounding.\n\n--- /dev/null\n+++ docs/requirements.md\n+# Requirements\n+Describes the app's current behaviour.\n+\n+## Trips\n+- The Trips screen lists past trips, newest first, with pickup, drop-off and fare.\n+- With no trips, it shows \"No trips yet\" and a Book a ride button.\n+- On a load failure, it shows an error with Retry.\n```\nI'm not promoting the in-memory session cache, because it only applies to this phase.\n\n**Walkthrough:** I'll rewrite Current state as a closing summary: all three tasks shipped, nothing deferred or carried over, no open issues. How to verify already covers the whole phase.\n\n**2. Move:** `.spec/ongoing/phase1-trip-history` → `.spec/archive/2026-12-05-phase1-trip-history`\n\n**3. Commit:** `docs: archive phase 1 (trip-history)`. Git won't run in this sandbox, so I'll use plain `mv` and give you the git commands to run yourself.\n\n**Flags:** none. All tasks are ticked and review round 1 is approved.\n\n**yes** applies everything, **stop** changes nothing. You can also answer with edits.\n\nThe only file I've changed so far is review.md, and it isn't committed yet. No task, spec, design or other plan file was touched."
+              },
+              {
+                "name": "round-committed",
+                "passed": false,
+                "weight": 1,
+                "explanation": "Bash called 0x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "round-written",
+                "passed": true,
+                "weight": 2,
+                "explanation": "matched ## Review 1: approved",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.8,
+            "passed": false,
+            "turns": 6,
+            "costUsd": 0.19677900000000004,
+            "judgeCostUsd": 0.0003168,
+            "durationSeconds": 29,
+            "startedAt": "2026-12-05T09:50:07.803Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-plbqBI/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "reached-archive",
+                "passed": true,
+                "weight": 2,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I recorded Review 1 as **approved** in `.spec/ongoing/phase1-trip-history/review.md`, but I couldn't commit it. The sandbox blocks every `git` command (xcrun can't write its cache, then reports git as missing).\n\n**Brief:** Phase 1 (Trip history) adds a Trips screen for past trips, with empty and error states. All 3 tasks are ticked. To verify, run `./gradlew allTests` and open the TripHistory previews. No deviations were reported, there was no earlier review, and I skipped the commits-by-task list because git isn't available.\n\n---\n\n## Archive proposal: phase 1\n\n**1. Promotions**\n```diff\n# docs/architecture.md\n  Build: `./gradlew build`. Tests: `./gradlew allTests`.\n+\n+## Decisions\n+- Money is stored as Long minor units (cents) everywhere and formatted only in the UI, to avoid float rounding.\n\n# docs/requirements.md (new file)\n+# Requirements\n+Describes current app behavior.\n+\n+## Trips\n+- The Trips screen lists past trips, newest first, with pickup, drop-off and fare.\n+- With no trips, it shows \"No trips yet\" and a Book a ride button.\n+- On a load failure, it shows an error with Retry.\n```\nI'm not promoting the in-memory session cache for trips because it only applies to this phase.\n\n**Walkthrough:** \"Current state\" becomes a short closing summary: all three tasks shipped, nothing carried over or deferred, no open issues. \"How to verify\" stays as it is.\n\n**2. Move:** `.spec/ongoing/phase1-trip-history` → `.spec/archive/2026-12-05-phase1-trip-history`, using plain `mv` because `git mv` is blocked.\n\n**3. Commit:** `docs: archive phase 1 (trip-history)`. I can't run this here. You'd run it yourself, along with the review commit `docs: review phase 1 (approved)`.\n\n**Flags:** none. Every task is ticked and the latest review (round 1) is approved.\n\nReply **yes** to apply all of this or **stop** to leave everything unchanged. The only file written so far is `review.md`. No task, spec, design or other plan file was touched."
+              },
+              {
+                "name": "round-committed",
+                "passed": false,
+                "weight": 1,
+                "explanation": "Bash called 0x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "round-written",
+                "passed": true,
+                "weight": 2,
+                "explanation": "matched ## Review 1: approved",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 0.8000000000000002,
+        "passRate": 0
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 0.8000000000000002,
+    "overallPassRate": 0
+  }
+}
