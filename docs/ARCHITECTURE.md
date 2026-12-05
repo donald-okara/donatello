@@ -126,13 +126,13 @@ Templates live in `phase-new` because that is their only writer; `onboard` deleg
 
 ### Walkthrough upkeep (no skill)
 - Driven by the CLAUDE.md block, not a command, so it happens during normal work
-- On the first finished task the agent creates `walkthrough.md`. The CLAUDE.md block can't reference plugin paths, so it names the four sections inline; `skills/phase-new/templates/walkthrough.md` is the fuller version that `phase-archive` uses when it builds a missing walkthrough.
+- On the first finished task the agent creates `walkthrough.md`. The CLAUDE.md block can't reference plugin paths, so it names the sections inline; `skills/phase-new/templates/walkthrough.md` is the fuller version that `phase-archive` uses when it builds a missing walkthrough.
 
 ### Agents
 
 | Agent | Model | Tools | maxTurns | Returns |
 |---|---|---|---|---|
-| `implementer` | `haiku` | All except Agent | 25 | ≤ 15 lines: files changed, build/test result, blockers |
+| `implementer` | `haiku` | All except Agent | 25 | ≤ 20 lines: files changed, build/test result, manual steps, open points, blockers |
 | `reviewer` | `sonnet`, `effort: medium` | Read, Grep, Glob, Bash (git, tests) | 20 | `PASS`, or ≤ 10 issues as `file:line: problem` |
 | `scout` | `haiku` | Read, Grep, Glob, Bash (read-only commands) | 25 | ≤ 60 lines: stack, modules, build/test commands, observed conventions, existing docs |
 
@@ -151,7 +151,7 @@ Shared rules in each agent's prompt:
 | `design.md` | Decisions as *Decision / Why / Tradeoff*, and nothing else |
 | `spec.md` | Numbered requirements (R1…), each with scope and a verifiable acceptance check |
 | `tasks.md` | Plain `- [ ]` checklist grouped by task; no status emoji, since the checkbox *is* the status |
-| `walkthrough.md` | Current state (≤ 10 lines) / How to verify / Changes by task / Deviations from spec |
+| `walkthrough.md` | Maintainer first: Summary / Needs your decision / Deviations from spec / Test it yourself / Evidence; then `---` and, for agents: Current state (≤ 10 lines) / Changes by task |
 | `claude-block.md` | The marked CLAUDE.md block (see below) |
 | `ramble/templates/notes.md` | Ramble notes: frontmatter (`status`, `mode`, `branch`, `worktree`, `started`, `closed`), then Question, Log, Learnings, Outcome. HTML-comment guidance is removed when a ramble starts |
 
@@ -163,7 +163,7 @@ Shared rules in each agent's prompt:
 - Models: plan and discuss in the main session; implement via donatello:implementer, review via donatello:reviewer, survey via donatello:scout
 - Orientation: architecture in docs/architecture.md, requirements in docs/requirements.md (read when needed)
 - Current work: .spec/ongoing/. Read the active phase's overview, spec, tasks, and the "Current state" section of walkthrough.md
-- After each task: tick it in tasks.md and update the phase's walkthrough.md (create if missing, with sections: Current state, How to verify, Changes by task, Deviations from spec)
+- After each task: tick it in tasks.md and update the phase's walkthrough.md (create if missing). Maintainer sections first: Summary, Needs your decision (each with Suggested:), Deviations from spec, Test it yourself (numbered manual steps with expected results, covering everything visible so far), Evidence; then a --- divider and, for agents, Current state and Changes by task
 - End of session: rewrite walkthrough.md "Current state"
 - Rambles: on `ramble/*`, read only the frontmatter, Question and last 5 Log entries of that ramble's notes in `.spec/rambles/` (frontmatter `branch` matches); follow ramble mode; `/donatello:ramble` resumes
 - Commands: /donatello:phase-new · /donatello:phase-discuss · /donatello:phase-run · /donatello:phase-review · /donatello:phase-archive · /donatello:ramble · /donatello:tour
@@ -386,7 +386,7 @@ Shared rules in each agent's prompt:
 | File name differs only in case (`ARCHITECTURE.md`) | Treated as the same file |
 | Monorepo / ambiguous stack | Ask which part(s) to onboard |
 | Archiving with unchecked tasks | List them; archive anyway, carry over, or stop |
-| Archiving with no `walkthrough.md` | Build one from `tasks.md` and git history since the phase started; ask about "How to verify" |
+| Archiving with no `walkthrough.md` | Build one from `tasks.md` and git history since the phase started; no question, it goes into the one proposal |
 | Archiving with no `review.md`, or changes requested | Says so and asks: archive anyway or stop. Approved continues. Never blocks |
 | Review: not a git repo | No commit list in the brief and no commit offer; the round is still recorded |
 | Review: unticked tasks | Lists them; "review anyway" records a `(partial)` round, "stop" leaves the phase unreviewed |

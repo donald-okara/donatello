@@ -175,7 +175,7 @@ The catalog (`catalog/skills.yaml` in this repo) lists skills that onboard and `
 One approval: it gathers and prepares everything below without asking, then shows a single proposal (promotions diff, move, commit, flags) and applies all of it on a yes.
 
 1. Check `tasks.md` and the last `## Review` heading in `review.md`. Unticked tasks are flagged in the proposal and carried over by default; no review, or changes requested, is flagged and a yes archives anyway. The gate is soft: it never blocks.
-2. Finalize `walkthrough.md`: rewrite "Current state" as a closing summary (what shipped, what was deferred, where carried-over tasks went) and make sure "How to verify" is complete. `Carried over:` also lists the `Deferred:` items in `overview.md`.
+2. Finalize `walkthrough.md`: rewrite "Current state" as a closing summary (what shipped, what was deferred, where carried-over tasks went) and make sure Summary, "Test it yourself" and Evidence cover the whole phase. Open points still under "Needs your decision" become flags in the proposal. `Carried over:` also lists the `Deferred:` items in `overview.md`.
 3. Promote what outlives the phase (the diff is part of the proposal):
    - durable decisions from `design.md` → `docs/architecture.md`
    - requirements from `spec.md` that describe lasting behavior (not one-off migration or setup steps), adjusted for any "Deviations from spec" → `docs/requirements.md`, grouped by area, replacing older entries they supersede
@@ -257,11 +257,15 @@ Records a maintainer's review of a finished phase in `<phase>/review.md`. It's a
 
 ### Walkthrough
 - The record of what actually happened in a phase, kept separate from intent (`overview.md`, `spec.md`) and reasoning (`design.md`)
-- Sections:
-  - **Current state**: ≤ 10 lines, rewritten each session; the only part read on resume
-  - **How to verify**: commands to run, screens to open, previews or screenshots to check; what a reviewer needs to accept the work without replaying it
-  - **Changes by task**: appended as tasks finish; files touched and notable details
+- Two readers, maintainer first, so the maintainer can stop after Evidence:
+  - **Summary**: 3–6 bullets in user terms, plus the PR link
+  - **Needs your decision**: numbered open points (copy, assumptions, backend questions, unchecked previews), each with a *Suggested:* line; fed by the implementer's `OPEN:` line
   - **Deviations from spec**: what changed relative to `spec.md` and why
+  - **Test it yourself**: numbered manual steps with expected results, covering everything visible so far; fed by the implementer's `MANUAL:` line
+  - **Evidence**: the full check command and a tests-by-area table (plus preview/screenshot/device tables where the project has them)
+  - `---`, then for agents:
+  - **Current state**: ≤ 10 lines, rewritten each session; the only part read on resume
+  - **Changes by task**: appended as tasks finish; files touched, notable details, and all process detail (fix rounds, escalations)
 - Replaces handoff notes in `design.md` and the Outcome section in `overview.md`
 - Written by the agent; finalized by `phase-archive`
 

@@ -221,7 +221,7 @@ It asks nothing until it shows one proposal (the docs diff, the move, the commit
 
 1. Unticked tasks are flagged in the proposal and carried over by default (or dropped, if you say so).
 2. A missing review, or changes requested, is flagged in the proposal; a yes archives anyway.
-3. Rewrites the walkthrough's "Current state" as a closing summary and makes sure "How to verify" covers the whole phase. If there's no walkthrough, it builds one from `tasks.md` and git history.
+3. Makes the walkthrough's Summary, "Test it yourself" and Evidence cover the whole phase, rewrites "Current state" as a closing summary, and lists any still-open decisions as flags in the proposal. If there's no walkthrough, it builds one from `tasks.md` and git history.
 4. Promotes **lasting decisions** to the architecture doc and **lasting behavior** to the requirements doc, replacing entries they supersede. The diff is part of the single proposal.
 5. Moves the folder to `.spec/archive/<YYYY-MM-DD>-phase<N>-<slug>/` with `git mv` and commits. The archived folder keeps `review.md`.
 
@@ -317,7 +317,7 @@ Each phase is one folder with five files, each with a single job, plus `review.m
 | `spec.md` | What must be true: numbered requirements, each with a Check | `phase-new` | Rarely |
 | `design.md` | Why this way: Decision / Why / Tradeoff | `phase-new`, then as decisions are made | Yes |
 | `tasks.md` | What to do: checklist of self-contained tasks | `phase-new`, ticked by `phase-run` | Ticked |
-| `walkthrough.md` | What actually happened: Current state, How to verify, Changes by task, Deviations from spec | After the first finished task | Every task |
+| `walkthrough.md` | What actually happened. For the maintainer, first: Summary, Needs your decision, Deviations from spec, Test it yourself (manual steps with expected results), Evidence. Then, for agents: Current state, Changes by task | After the first finished task | Every task |
 
 Once every task is ticked, `/donatello:phase-review` records the maintainer's verdict and comments in `review.md`, one `## Review <n>` round per review, never rewritten. It's a record only: a comment doesn't create a task, and nothing else changes. `/donatello:phase-archive` flags a missing or unapproved review in its one proposal rather than blocking.
 
@@ -375,7 +375,7 @@ This is the entry point every session loads. It's wrapped in markers so Donatell
 - Models: plan and discuss in the main session; implement via donatello:implementer, review via donatello:reviewer, survey via donatello:scout
 - Orientation: architecture in docs/architecture.md, requirements in docs/requirements.md (read when needed)
 - Current work: .spec/ongoing/. Read the active phase's overview, spec, tasks, and the "Current state" section of walkthrough.md
-- After each task: tick it in tasks.md and update the phase's walkthrough.md (create if missing, with sections: Current state, How to verify, Changes by task, Deviations from spec)
+- After each task: tick it in tasks.md and update the phase's walkthrough.md (create if missing). Maintainer sections first: Summary, Needs your decision (each with Suggested:), Deviations from spec, Test it yourself (numbered manual steps with expected results, covering everything visible so far), Evidence; then a --- divider and, for agents, Current state and Changes by task
 - End of session: rewrite walkthrough.md "Current state"
 - Rambles: on `ramble/*`, read only the frontmatter, Question and last 5 Log entries of that ramble's notes in `.spec/rambles/` (frontmatter `branch` matches); follow ramble mode; `/donatello:ramble` resumes
 - Commands: /donatello:phase-new · /donatello:phase-discuss · /donatello:phase-run · /donatello:phase-review · /donatello:phase-archive · /donatello:ramble · /donatello:tour

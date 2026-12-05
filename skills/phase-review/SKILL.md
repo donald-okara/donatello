@@ -22,7 +22,7 @@ Record a maintainer's review of a phase: a brief, a verdict, and comments, appen
 Show this in chat, about 15 lines, in this order:
 
 1. **Goal and success criteria** from `<phase>/overview.md`.
-2. **How to verify**, **Deviations from spec**, and **Current state** from `<phase>/walkthrough.md`. Each only if present.
+2. From `<phase>/walkthrough.md`, the maintainer sections as they are: **Summary**, **Needs your decision**, **Deviations from spec**, **Test it yourself**, and the check command from **Evidence**. Each only if present. (An older walkthrough has **How to verify** and **Current state** instead; show those.) Open points in Needs your decision are the thing to settle in the one reply.
 3. **Commits by task.** Find the phase start with `git log --format=%h --diff-filter=A -- <phase>/tasks.md`, then run `git log --oneline <start>..HEAD` and `git show --stat` per commit. Condense to files per task. Outside a git repo, skip this and say so.
 4. **Unticked tasks**, by number and title, if any.
 5. **Earlier round**, if `<phase>/review.md` exists with a `## Review` heading: the latest round's verdict and comments, so the maintainer can say which are resolved.

@@ -49,10 +49,15 @@ Follow this ladder, re-running the review (step 3) after each step:
 After a PASS:
 1. **Tick** every box of the task in `tasks.md`.
 2. **Walkthrough:** if `<phase>/walkthrough.md` doesn't exist, create it from `../phase-new/templates/walkthrough.md` (relative to this skill's directory) and remove the HTML comments. Then:
-   - **Changes by task:** append `### Task <n>: <title>` with the implementer's FILES and NOTES condensed to a few bullets, any reviewer `NOTE:` lines, and `Escalated to Sonnet` if that happened.
-   - **How to verify:** add or update the task's Check.
+   Maintainer sections (above the divider), in user terms, no process detail:
+   - **Summary:** refresh the 3–6 bullets so they cover everything delivered so far.
+   - **Needs your decision:** add each `OPEN:` item from the implementer and any reviewer `NOTE:` that needs the maintainer, numbered, each with a `Suggested:` line; remove points that are now settled.
    - **Deviations from spec:** add only results that differ from `spec.md`. Mismatches between the task text and the spec (where the code follows the spec) go in that task's Changes entry instead.
+   - **Test it yourself:** merge the implementer's `MANUAL:` steps into the numbered list, so it covers everything the phase has made visible so far, each step with its expected result.
+   - **Evidence:** keep one full check command and a tests-by-area table; add the task's Check and tests to the right area rather than a new line per task.
+   Agent sections (below the divider):
    - **Current state:** rewrite it in 10 lines or fewer: what's done, what's next, anything open. Keep the `Known issues:` line, dropping entries that are now fixed.
+   - **Changes by task:** append `### Task <n>: <title>` with the implementer's FILES and NOTES condensed to a few bullets, any reviewer `NOTE:` lines, and `Escalated to Sonnet` if that happened.
 3. **Commit** everything except `.spec/rambles/` (`git add -A -- . ':!.spec/rambles'`; the tree was clean before the task) using the task's `Commit:` line as the message.
 
 ## 6. Continue or stop

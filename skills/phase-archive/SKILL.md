@@ -22,7 +22,9 @@ Nothing is deleted. Doc paths are the ones the Donatello block in `CLAUDE.md` na
 
 ## 2. Prepare (still no questions)
 
-**Walkthrough.** If it exists: rewrite **Current state** as a closing summary in 10 lines or fewer (what shipped, what was deferred or dropped, open issues), list carried-over tasks by title under `Carried over:` plus any `Deferred:` items from `overview.md` (`/donatello:phase-new` reads this when planning the next phase), and make sure **How to verify** covers the phase as a whole. If it's missing, build it from `../phase-new/templates/walkthrough.md` (relative to this skill's directory, HTML comments removed): **Changes by task** from `tasks.md` and the git history since the phase started (start: `git log --format=%h --diff-filter=A -- <phase>/tasks.md`; then `git log --oneline <start>..HEAD` and `git show --stat`, not full diffs), **How to verify** from each task's Check line, then Current state as above.
+**Walkthrough.** If it exists: make **Summary**, **Test it yourself** and **Evidence** cover the phase as a whole; rewrite **Current state** as a closing summary in 10 lines or fewer (what shipped, what was deferred or dropped, open issues), listing carried-over tasks by title under `Carried over:` plus any `Deferred:` items from `overview.md` (`/donatello:phase-new` reads this when planning the next phase). An older walkthrough with **How to verify** keeps that section. If it's missing, build it from `../phase-new/templates/walkthrough.md` (relative to this skill's directory, HTML comments removed): **Changes by task** from `tasks.md` and the git history since the phase started (start: `git log --format=%h --diff-filter=A -- <phase>/tasks.md`; then `git log --oneline <start>..HEAD` and `git show --stat`, not full diffs), **Evidence** from each task's Check line, **Summary** from the overview and the changes, then Current state as above.
+
+**Open decisions.** Items still listed under **Needs your decision** go in the proposal's flags: each is archived as an open point in Current state unless the user settles it in the reply.
 
 **Promotions:**
 - **Decisions → the architecture doc.** From `<phase>/design.md`, take decisions that shape the project beyond this phase (architecture, conventions, libraries), not phase-local ones. Add each to a `## Decisions` section as a single line with its reason; if the doc already records decisions another way (e.g. one file per ADR), follow that format. Update an existing line rather than adding a contradicting one.
@@ -38,6 +40,7 @@ Show, compactly:
 4. **Flags, only if any**, each with its default:
    - unticked tasks: **carried over** (default) or dropped
    - no review, or latest review is changes requested (with its round): archiving anyway is what a yes means
+   - open points from Needs your decision: listed, kept as open in Current state by default
 
 Ask once: **yes** applies everything, **stop** changes nothing. The user may also answer with edits ("yes, but drop task 4", "skip the requirements change"); apply those and go ahead without asking again.
 

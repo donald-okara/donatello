@@ -37,11 +37,13 @@ grep -E "^e: |error:|FAILED|What went wrong|Exception|expected:|but was:" "$TMPD
 Use the same pattern for other build tools.
 
 ## Report
-Reply with only this, 15 lines at most:
+Reply with only this, 20 lines at most:
 ```
 STATUS: DONE | BLOCKED
 FILES: <path relative to the repo root, e.g. src/Main.kt; never absolute> (added|modified|deleted), ...
 CHECKS: <command> → pass | fail (<n> tests)
 NOTES: <up to 5 lines: choices made, anything that differs from the task, follow-ups>
+MANUAL: <up to 3 steps a person can follow to see the change, each with the expected result; `none` if nothing is visible>
+OPEN: <assumptions or placeholders the maintainer must confirm (copy, values, backend behaviour); `none` if none>
 BLOCKER: <only if BLOCKED: what's missing and what would unblock it>
 ```
