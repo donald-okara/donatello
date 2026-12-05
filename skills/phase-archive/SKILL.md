@@ -1,6 +1,6 @@
 ---
 name: phase-archive
-description: Close out a Donatello phase: finalize the walkthrough, promote decisions and requirements to the project docs, and move it to .spec/archive/.
+description: Close out a Donatello phase: finalize the walkthrough, promote decisions and requirements to the project docs, and move it to .spec/archive/, all behind one approval.
 argument-hint: "[phase]"
 disable-model-invocation: true
 ---
@@ -9,55 +9,44 @@ disable-model-invocation: true
 
 Close out a phase so that what it shipped lives on in the project docs and the phase folder moves to the archive. Arguments: `$ARGUMENTS`
 
-Nothing is deleted. Doc paths are the ones the Donatello block in `CLAUDE.md` names (defaults: `docs/architecture.md`, `docs/requirements.md`). Changes to them are shown as a diff and applied only after approval.
+Nothing is deleted. Doc paths are the ones the Donatello block in `CLAUDE.md` names (defaults: `docs/architecture.md`, `docs/requirements.md`).
 
-## 1. Pick the phase
+**One approval.** Gather everything first, then show a single proposal and apply all of it, commit included, on one yes. Don't ask anything before the proposal. Any choice the situation needs (unticked tasks, missing or unapproved review) is part of that same proposal, with a default.
 
-The one named in the arguments, or else the single directory in `.spec/ongoing/`. If there are several, ask which one. If there are none, say so and stop.
+## 1. Gather (no questions)
 
-## 2. Check the tasks
+- **Phase:** the one named in the arguments, or else the single directory in `.spec/ongoing/`. If there are several, ask which one (the only question allowed before the proposal). If there are none, say so and stop.
+- **Tasks:** read `<phase>/tasks.md` and note unticked tasks.
+- **Review:** read the last `## Review` heading in `<phase>/review.md`, if the file exists: approved (partial or not), changes requested, or none. When `phase-review` hands over a round it just recorded, use that.
+- **Walkthrough:** read `<phase>/walkthrough.md` if it exists.
 
-Read `<phase>/tasks.md`. If any boxes are unticked, list those tasks by number and title and ask:
-- **archive anyway**: they're recorded as dropped
-- **carry over**: they're recorded for the next phase to pick up
-- **stop**: leave the phase open
+## 2. Prepare (still no questions)
 
-Don't continue until the user chooses.
+**Walkthrough.** If it exists: rewrite **Current state** as a closing summary in 10 lines or fewer (what shipped, what was deferred or dropped, open issues), list carried-over tasks by title under `Carried over:` plus any `Deferred:` items from `overview.md` (`/donatello:phase-new` reads this when planning the next phase), and make sure **How to verify** covers the phase as a whole. If it's missing, build it from `../phase-new/templates/walkthrough.md` (relative to this skill's directory, HTML comments removed): **Changes by task** from `tasks.md` and the git history since the phase started (start: `git log --format=%h --diff-filter=A -- <phase>/tasks.md`; then `git log --oneline <start>..HEAD` and `git show --stat`, not full diffs), **How to verify** from each task's Check line, then Current state as above.
 
-## 3. Check the review
+**Promotions:**
+- **Decisions → the architecture doc.** From `<phase>/design.md`, take decisions that shape the project beyond this phase (architecture, conventions, libraries), not phase-local ones. Add each to a `## Decisions` section as a single line with its reason; if the doc already records decisions another way (e.g. one file per ADR), follow that format. Update an existing line rather than adding a contradicting one.
+- **Requirements → the requirements doc.** From `<phase>/spec.md`, take requirements that describe lasting behavior; skip one-off setup or migration steps and dropped stubs (headings marked `(dropped <date>)`). Adjust them for the walkthrough's "Deviations from spec", so the file says what was built. Write plain statements grouped under `## <Area>` headings, or match an adopted doc's structure. When a new requirement changes an existing entry, **replace** it; never keep both. If the file doesn't exist, create it at the block's path with `# Requirements` and a one-line note that it describes current behavior.
+- Promote nothing for a phase that delivered no lasting behavior or decisions, and say so.
 
-Read the last `## Review` heading in `<phase>/review.md`, if the file exists. Its verdict decides:
-- **Missing file or no round:** say the phase is "not reviewed" and ask: **archive anyway** or **stop**.
-- **Latest verdict is changes requested:** say so, with that round's number, and ask: **archive anyway** or **stop**.
-- **Latest verdict is approved** (partial or not): continue without asking.
+## 3. Propose once
 
-Don't continue until the user chooses where asked. Remember the round number and outcome for the wrap-up.
+Show, compactly:
+1. **Promotions** as one diff (architecture + requirements). The walkthrough rewrite is summarized in a line or two, not diffed.
+2. **Move:** `.spec/ongoing/<dir>` → `.spec/archive/<YYYY-MM-DD>-<dir>` (date from `date +%F`).
+3. **Commit:** `docs: archive phase <N> (<slug>)`.
+4. **Flags, only if any**, each with its default:
+   - unticked tasks: **carried over** (default) or dropped
+   - no review, or latest review is changes requested (with its round): archiving anyway is what a yes means
 
-## 4. Finalize the walkthrough
+Ask once: **yes** applies everything, **stop** changes nothing. The user may also answer with edits ("yes, but drop task 4", "skip the requirements change"); apply those and go ahead without asking again.
 
-**If `<phase>/walkthrough.md` exists:**
-- Rewrite **Current state** as a closing summary in 10 lines or fewer: what shipped, what was deferred or dropped, open issues worth knowing about. List carried-over tasks by title under `Carried over:`, plus any `Deferred:` items from `overview.md`. `/donatello:phase-new` reads this section when it plans the next phase.
-- Make sure **How to verify** covers the phase as a whole, not just the last task.
+## 4. Apply
 
-**If it's missing:** build it from `../phase-new/templates/walkthrough.md` (relative to this skill's directory, HTML comments removed):
-- **Changes by task:** from `tasks.md` and the git history since the phase started. Find the start with `git log --format=%h --diff-filter=A -- <phase>/tasks.md`, then `git log --oneline <start>..HEAD`. Use commit messages and `git show --stat`, not full diffs.
-- **How to verify:** collect each task's Check line, and ask the user if there's anything to add.
-- Then write Current state as above.
-
-## 5. Promote what outlives the phase
-
-Prepare both changes, then show them together as one diff:
-
-- **Decisions → the architecture doc.** From `<phase>/design.md`, take decisions that shape the project beyond this phase (architecture, conventions, libraries), not phase-local ones. Add each to a `## Decisions` section as a single line with its reason; if the doc already records decisions another way (e.g. one file per ADR), follow that format instead. Update an existing line rather than adding a contradicting one.
-- **Requirements → the requirements doc.** From `<phase>/spec.md`, take requirements that describe lasting behavior; skip one-off setup or migration steps, and skip dropped stubs (headings marked `(dropped <date>)`) entirely, never promoting them. Adjust them for the walkthrough's "Deviations from spec", so the file says what was built. Write them as plain statements grouped under `## <Area>` headings, or match an adopted doc's existing structure. When a new requirement changes an existing entry, **replace** the old entry; never keep both. If the file doesn't exist, create it at the block's path with `# Requirements` and a one-line note that it describes current behavior.
-
-Apply the changes only after approval. Promote nothing for a phase that delivered no lasting behavior or decisions, and say so.
-
-## 6. Move to the archive
-
-1. Get today's date with `date +%F`.
+1. Write the walkthrough and the promotions.
 2. Move with **literal paths**, never computed in a subshell: `git mv .spec/ongoing/<dir> .spec/archive/<YYYY-MM-DD>-<dir>`. Create `.spec/archive/` first if needed. Outside a git repo, use `mv` and mention that history isn't tracked.
+3. Commit the archived phase directory and the changed docs with explicit pathspecs (never `git add -A`). Outside git, skip.
 
-## 7. Wrap up
+## 5. Wrap up
 
-Report in a few lines: where the phase now lives, what was promoted, any carried-over tasks, and one review line: `Review: approved (round <n>)`, `Review: none`, or `Review: changes requested (round <n>), archived anyway`. Suggest `/donatello:phase-new` for the next phase. Offer to commit with `docs: archive phase <N> (<slug>)`; commit only if the user agrees.
+A few lines: where the phase now lives, what was promoted, any carried-over tasks, one review line (`Review: approved (round <n>)`, `Review: none`, or `Review: changes requested (round <n>), archived anyway`), the commit, and `/donatello:phase-new` as the next step.

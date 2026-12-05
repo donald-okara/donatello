@@ -99,9 +99,9 @@ In the project you want to work on:
    Haiku implements the next task, Sonnet reviews it, and the task gets ticked, recorded in the walkthrough, and committed.
 3. **Keep going:** `/donatello:phase-run` again, or `/donatello:phase-run --all` to run every remaining task, stopping when something needs you (and every 3 tasks, so you can `/clear`).
 4. **Review the phase:** `/donatello:phase-review`
-   Briefs you on what the phase delivered, takes your verdict (approved or changes requested) and comments, and records them in the phase's `review.md`.
+   Briefs you on what the phase delivered and asks one question: approve and archive, approve, or changes requested, with any comments in the same reply. It records and commits the round in `review.md`; "approve and archive" goes straight on to step 5.
 5. **Close the phase:** `/donatello:phase-archive`
-   Finalizes the walkthrough, promotes decisions and requirements into the project docs (after showing you the diff), and moves the phase to the archive. It asks first if the phase isn't approved.
+   Finalizes the walkthrough, promotes decisions and requirements into the project docs, moves the phase to the archive and commits, all behind one approval of a single proposal.
 6. **Plan the next one:** `/donatello:phase-new "offline sync"`
 
 You can `/clear` between any of these steps; the next session picks up from the walkthrough.
@@ -204,22 +204,26 @@ Records a maintainer's review of a finished phase in `<phase>/review.md`. See [H
 ```
 /donatello:phase-review
 /donatello:phase-review 6
+/donatello:phase-review approve-archive
+/donatello:phase-review changes: the empty state needs a retry button
 ```
 
-- Shows a brief in chat: the goal, how to verify, deviations, the commits by task, and the latest earlier round.
-- Asks for a verdict, **approved** or **changes requested**, then for comments, including none. Comments are recorded in your words; Claude adds none.
-- Appends one `## Review <n>` round after your approval. Earlier rounds are never edited.
-- Nothing is acted on: no tasks, plans, or code change. Only `review.md` changes, and it's committed only if you say so.
+- Shows a brief in chat: the goal, how to verify, deviations, the commits by task, unticked tasks, and the latest earlier round.
+- Asks **one** question: **approve and archive**, **approve**, or **changes requested**, with comments in the same reply. Give the verdict as an argument and it asks nothing. Comments are recorded in your words; Claude adds none.
+- Appends one `## Review <n>` round (marked `(partial)` if tasks are unticked) and commits only the phase directory. Earlier rounds are never edited.
+- Nothing else is acted on: no tasks, plans, or code change. "Approve and archive" then runs `/donatello:phase-archive`.
 
 ### `/donatello:phase-archive [phase]`
 
 Closes a phase.
 
-1. If any tasks are unticked, asks whether to archive anyway (recorded as dropped), carry them over to the next phase, or stop.
-2. Checks the latest review. A missing review, or changes requested, asks whether to archive anyway or stop. An approved review continues without asking.
+It asks nothing until it shows one proposal (the docs diff, the move, the commit, and any flags), then applies all of it on a yes. You can answer with edits ("yes, but drop task 4").
+
+1. Unticked tasks are flagged in the proposal and carried over by default (or dropped, if you say so).
+2. A missing review, or changes requested, is flagged in the proposal; a yes archives anyway.
 3. Rewrites the walkthrough's "Current state" as a closing summary and makes sure "How to verify" covers the whole phase. If there's no walkthrough, it builds one from `tasks.md` and git history.
-4. Promotes **lasting decisions** to the architecture doc and **lasting behavior** to the requirements doc, replacing entries they supersede. You see one diff and approve it first.
-5. Moves the folder to `.spec/archive/<YYYY-MM-DD>-phase<N>-<slug>/` with `git mv`. The archived folder keeps `review.md`.
+4. Promotes **lasting decisions** to the architecture doc and **lasting behavior** to the requirements doc, replacing entries they supersede. The diff is part of the single proposal.
+5. Moves the folder to `.spec/archive/<YYYY-MM-DD>-phase<N>-<slug>/` with `git mv` and commits. The archived folder keeps `review.md`.
 
 ### `/donatello:skills [list | add <ref> | remove <id> | import]`
 
@@ -315,7 +319,7 @@ Each phase is one folder with five files, each with a single job, plus `review.m
 | `tasks.md` | What to do: checklist of self-contained tasks | `phase-new`, ticked by `phase-run` | Ticked |
 | `walkthrough.md` | What actually happened: Current state, How to verify, Changes by task, Deviations from spec | After the first finished task | Every task |
 
-Once every task is ticked, `/donatello:phase-review` records the maintainer's verdict and comments in `review.md`, one `## Review <n>` round per review, never rewritten. It's a record only: a comment doesn't create a task, and nothing else changes. `/donatello:phase-archive` checks the latest verdict before it moves the phase, but it asks rather than blocks.
+Once every task is ticked, `/donatello:phase-review` records the maintainer's verdict and comments in `review.md`, one `## Review <n>` round per review, never rewritten. It's a record only: a comment doesn't create a task, and nothing else changes. `/donatello:phase-archive` flags a missing or unapproved review in its one proposal rather than blocking.
 
 A task in `tasks.md` looks like this:
 

@@ -172,12 +172,14 @@ The catalog (`catalog/skills.yaml` in this repo) lists skills that onboard and `
 
 ### 4. Archive a phase — `/donatello:phase-archive [phase]`
 
-1. Check `tasks.md`: if items are unchecked, list them and ask whether to archive anyway, carry them into the next phase, or stop. Then check the last `## Review` heading in `review.md`: if there is no review or the latest verdict is changes requested, it says so and asks whether to archive anyway or stop; an approved review continues without asking. The gate is soft: it never blocks.
+One approval: it gathers and prepares everything below without asking, then shows a single proposal (promotions diff, move, commit, flags) and applies all of it on a yes.
+
+1. Check `tasks.md` and the last `## Review` heading in `review.md`. Unticked tasks are flagged in the proposal and carried over by default; no review, or changes requested, is flagged and a yes archives anyway. The gate is soft: it never blocks.
 2. Finalize `walkthrough.md`: rewrite "Current state" as a closing summary (what shipped, what was deferred, where carried-over tasks went) and make sure "How to verify" is complete. `Carried over:` also lists the `Deferred:` items in `overview.md`.
-3. Promote what outlives the phase, showing the diff for approval:
+3. Promote what outlives the phase (the diff is part of the proposal):
    - durable decisions from `design.md` → `docs/architecture.md`
    - requirements from `spec.md` that describe lasting behavior (not one-off migration or setup steps), adjusted for any "Deviations from spec" → `docs/requirements.md`, grouped by area, replacing older entries they supersede
-4. Move the directory to `.spec/archive/<today>-phase<N>-<slug>/` (via `git mv` when in a git repo).
+4. Move the directory to `.spec/archive/<today>-phase<N>-<slug>/` (via `git mv` when in a git repo) and commit.
 
 ### 6. Ramble — `/donatello:ramble [topic | end]`
 
@@ -230,15 +232,15 @@ A read-only orientation for someone new to a repo, given in six stops (what it i
 
 The tour is model-invocable (it leaves model invocation on), since it writes nothing and triggering on "show me around" is harmless.
 
-### 9. Review a phase — `/donatello:phase-review [phase]`
+### 9. Review a phase — `/donatello:phase-review [phase] [approve | approve-archive | changes: <comments>]`
 
 Records a maintainer's review of a finished phase in `<phase>/review.md`. It's a record: no tasks, plan files, or code change, and no agents run.
 
-1. **Load:** uses the named phase or the one in `.spec/ongoing/` (asks when there are several). Refuses on a `ramble/*` branch. Reads `tasks.md`; if any boxes are unticked, asks **review anyway** (the round is recorded as `(partial)`) or **stop**.
+1. **Load:** uses the named phase or the one in `.spec/ongoing/` (asks when there are several). Refuses on a `ramble/*` branch. Reads `tasks.md`; unticked boxes make the round `(partial)` and are listed in the brief, without a separate question.
 2. **Brief:** about 15 lines in chat: the goal and success criteria from `overview.md`, the verification, deviations, and current state from `walkthrough.md`, the commits by task from git (skipped outside a git repo), and the latest earlier round if `review.md` exists. No source files or diffs are read.
-3. **Verdict and comments:** the maintainer gives **approved** or **changes requested**, then any number of comments, including none. Each comment is recorded as one bullet in the maintainer's words. Claude adds none of its own.
-4. **Record:** creates `review.md` from the template if missing, numbers the round after the highest existing one, and dates it. It shows the round and writes only after approval, appending it and leaving earlier rounds unchanged. The reviewer name comes from `git config user.name`, asked when unset.
-5. **Wrap up:** offers to commit `docs: review phase <N> (<verdict>)` with a pathspec limited to the phase directory. The next step is `/donatello:phase-archive` when approved, or `/donatello:phase-discuss` or `/donatello:phase-run` when changes are requested.
+3. **Verdict and comments (one question, none if given as an argument):** **approve and archive**, **approve**, or **changes requested**, with any comments in the same reply. Each comment is recorded as one bullet in the maintainer's words. Claude adds none of its own.
+4. **Record:** creates `review.md` from the template if missing, numbers the round after the highest existing one, and dates it. The reply is the approval: it appends the round (earlier rounds unchanged) and commits `docs: review phase <N> (<verdict>)` with a pathspec limited to the phase directory. The reviewer name comes from `git config user.name` (`maintainer` when unset).
+5. **Next:** "approve and archive" runs `phase-archive` straight away; "approve" points to it; changes requested points to `/donatello:phase-discuss` or `/donatello:phase-run`.
 
 ---
 
