@@ -1,6 +1,6 @@
 ---
 type: regex
-target: trace
-pattern: 'walkthrough\.md","content":"(?:[^"\\]|\\.)*## Needs your decision(?:[^"\\]|\\.)*?(No trips yet|copy)'
+target: { source: file, path: .spec/ongoing/phase1-trip-history/walkthrough.md }
+pattern: '## Needs your decision[\s\S]*?(No trips yet|copy)[\s\S]*?Suggested'
 weight: 2
 ---

@@ -1,5 +1,5 @@
 ---
-type: regex
-target: trace
-pattern: '\.claude/settings\.json","content":"(?:[^"\\]|\\.)*donald-okara/donatello'
+type: tool_used
+tool: Bash
+input_match: 'settings\.json[\s\S]*donald-okara/donatello'
 ---

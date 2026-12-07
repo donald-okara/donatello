@@ -28,7 +28,16 @@ cases (the scaffold copies the rules either way), so use `--ablation none` and c
 | `walkthrough-after-task` | After `/donatello:phase-run`, the walkthrough is maintainer-first with manual steps and the unapproved copy as an open decision |
 | `catalog-android-skills` | `/donatello:skills list` offers `adaptive`, `navigation-3`, `styles` |
 
-Eval runs deny writes under `.claude/`, so in `onboard-kmp-defaults` the rules and settings files
-never land on disk. Those graders match the content of the attempted `Write` calls in the trace instead.
+Eval runs deny the Write/Edit tools under `.claude/` (no `--allow-tools` spelling unlocks them) and deny
+`.claude/settings.json` even from Bash. `onboard-kmp-defaults` and the git-using cases append an environment
+note to the system prompt (identical for every version) saying to write `.claude/` files with Bash. The rules
+files then land on disk and are graded there; `settings.json` is graded on the Bash command Claude ran.
+
+`/usr/bin/git` is an xcrun shim the sandbox blocks (it reads `/Library/Developer` and writes a cache under
+`/var/folders`). `_lib/git-shim.sh` copies the real git binary into the run's temp home as `~/.evalbin/git`,
+and the same note tells Claude to call it there. Subagents (scout, implementer, reviewer) don't get the note,
+so their own git calls still fail; phase-run's commits come from the main session and work.
+
+Use a stronger judge than the default: `--judge-model opus`.
 
 Results from runs go in `results/`; `results/SUMMARY.md` has the latest comparison.

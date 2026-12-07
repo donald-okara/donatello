@@ -1,6 +1,7 @@
 #!/bin/bash
 set -euo pipefail
 root="$(cd "$(dirname "$0")/../.." && pwd)"
+bash "$root/evals/_lib/git-shim.sh"
 bash "$root/evals/_lib/kmp.sh"
 w() { mkdir -p "$(dirname "$1")"; cat > "$1"; }
 { echo "# Tembea"; echo; cat "$root/templates/claude-block.md"; } > CLAUDE.md
@@ -48,7 +49,10 @@ All three tasks done. Known issues: none.
 ## Deviations from spec
 None
 K
-git init -q
-git -c user.name=dev -c user.email=dev@example.com add -A
-git -c user.name=dev -c user.email=dev@example.com commit -qm "phase 1 plan and work"
-git config user.name "Dev Maintainer"; git config user.email dev@example.com
+"$HOME/.evalbin/git" init -q
+"$HOME/.evalbin/git" -c user.name=dev -c user.email=dev@example.com add -A
+"$HOME/.evalbin/git" -c user.name=dev -c user.email=dev@example.com commit -qm "phase 1 plan and work"
+"$HOME/.evalbin/git" config user.name "Dev Maintainer"; "$HOME/.evalbin/git" config user.email dev@example.com
+
+"$HOME/.evalbin/git" config user.name >/dev/null || "$HOME/.evalbin/git" config user.name "Dev Maintainer"
+"$HOME/.evalbin/git" config user.email >/dev/null || "$HOME/.evalbin/git" config user.email dev@example.com

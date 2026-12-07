@@ -1,6 +1,7 @@
 #!/bin/bash
 set -euo pipefail
 root="$(cd "$(dirname "$0")/../.." && pwd)"
+bash "$root/evals/_lib/git-shim.sh"
 bash "$root/evals/_lib/kmp.sh"
 w() { mkdir -p "$(dirname "$1")"; cat > "$1"; }
 { echo "# Tembea"; echo; cat "$root/templates/claude-block.md"; } > CLAUDE.md
@@ -60,6 +61,9 @@ w $P/tasks.md <<'K'
 - [ ] Check: `grep -q "No trips yet" feature/trips/src/TripHistoryContent.kt && grep -q "TembeaButton" feature/trips/src/TripHistoryContent.kt`
 - [ ] Commit: `feat: trip history empty state`
 K
-git init -q
-git -c user.name=dev -c user.email=dev@example.com add -A
-git -c user.name=dev -c user.email=dev@example.com commit -qm "phase 1 task 1"
+"$HOME/.evalbin/git" init -q
+"$HOME/.evalbin/git" -c user.name=dev -c user.email=dev@example.com add -A
+"$HOME/.evalbin/git" -c user.name=dev -c user.email=dev@example.com commit -qm "phase 1 task 1"
+
+"$HOME/.evalbin/git" config user.name >/dev/null || "$HOME/.evalbin/git" config user.name "Dev Maintainer"
+"$HOME/.evalbin/git" config user.email >/dev/null || "$HOME/.evalbin/git" config user.email dev@example.com

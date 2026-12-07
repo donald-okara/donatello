@@ -1,5 +1,5 @@
 ---
-runs: 1
+runs: 3
 max_turns: 6
 allowed_tools: [Read, Glob, Grep, Skill]
 tags: [catalog]

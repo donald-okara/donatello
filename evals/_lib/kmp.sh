@@ -249,3 +249,48 @@ class MainActivity : ComponentActivity() {
 }
 K
 mkdir -p feature/trips/src feature/profile/src
+if [ "${KMP_LEGACY_SCREEN:-}" = 1 ]; then
+sed -i '' 's/":feature:profile")/":feature:profile", ":feature:wallet")/' settings.gradle.kts
+w feature/wallet/build.gradle.kts < core/ui/build.gradle.kts
+w feature/wallet/src/WalletContent.kt <<'K'
+package ke.tembea.feature.wallet
+
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.Button
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+import ke.tembea.core.ui.theme.TembeaTheme
+
+data class WalletUiState(val balance: String = "KES 0", val payments: List<String> = emptyList())
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun WalletContent(state: WalletUiState, onTopUp: () -> Unit) {
+    Column(Modifier.fillMaxSize()) {
+        Scaffold(Modifier.weight(1f), topBar = { TopAppBar(title = { Text("Wallet") }) }) { padding ->
+            LazyColumn(Modifier.padding(padding)) {
+                item { Text(state.balance) }
+                items(state.payments) { Text(it) }
+            }
+        }
+        Button(onClick = onTopUp, modifier = Modifier.padding(16.dp)) { Text("Top up") }
+    }
+}
+
+@Preview
+@Composable
+private fun WalletContentPreview() {
+    TembeaTheme { WalletContent(WalletUiState("KES 1,250", listOf("Ride to CBD · KES 450")), onTopUp = {}) }
+}
+K
+fi

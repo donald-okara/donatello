@@ -1,6 +1,4 @@
 ---
-type: regex
-target: trace
-pattern: 'walkthrough\.md","content":"'
-weight: 1
+type: file_exists
+path: '.spec/ongoing/phase1-trip-history/walkthrough.md'
 ---
