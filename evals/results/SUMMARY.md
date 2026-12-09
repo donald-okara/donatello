@@ -1,4 +1,49 @@
-# Eval results, 2026-12-05
+# Eval results
+
+## Re-run, 2026-12-07 (current)
+
+Baseline: `main` at c279d7c (unchanged since 5 Dec). Branch: `derrick/suggestions-2026-12-05` at 0ed38b7.
+3 runs per case per version, `--ablation none`, judge `--judge-model opus`, concurrency 2 per version.
+Raw results: `2026-12-07/main.json`, `2026-12-07/branch.json` and their `report.html`.
+
+| Case | Change | From | main | branch | Run scores (main / branch) | Recommend |
+|---|---|---|---|---|---|---|
+| ui-existing-convention | 1 android-ui: follow existing conventions | TerraGo-Mobile | 0.20 | 1.00 | .20 .20 .20 / 1 1 1 | Yes |
+| ui-kmp-screen (harder fixture) | 1 android-ui: KMP + Screen structure | Android254, courier-mobile | 1.00 | 1.00 | 1 1 1 / 1 1 1 | Yes (no measured gain; low risk, needed by onboard) |
+| code-structure-signout | 2 code-structure preference | Android254 | 0.29 | 0.90 | .29 .29 .29 / 1 1 .71 | Yes |
+| onboard-kmp-defaults | 1, 2, 4 via onboard | all three | 0.14 | 1.00 | .14 .14 .14 / 1 1 1 | Yes |
+| catalog-android-skills | 3 catalog (no change) | courier-mobile, Android254 | 1.00 | 1.00 | 1 1 1 / 1 1 1 | No change needed |
+| review-approve-archive | 5 one-question review, one-approval archive | requested in review | 0.40 | 1.00 | .40 .40 .40 / 1 1 1 | Yes |
+| walkthrough-after-task | 6 maintainer-first walkthrough | courier-mobile | 0.17 | 1.00 | .17 .17 .17 / 1 1 1 | Yes |
+| **Overall** | | | **0.46** | **0.99** | | |
+
+Variance: every case scored the same in all 3 runs on both versions except code-structure-signout on the branch,
+where one run scored 0.71 because the Opus judge voted FAIL, PASS, FAIL on the structure rubric (all regex
+graders passed). Standard deviation 0.13 there, 0 everywhere else.
+
+What moved since the first run (5 Dec):
+- onboard-kmp-defaults 0.57 → 1.00 on the branch (main 0.14 → 0.14). The suite now tells Claude to write
+  `.claude/` files with Bash (the Write tool is denied there and no `--allow-tools` spelling unlocks it), so rules
+  files land on disk and are graded there; `settings.json` stays blocked even from Bash and is graded on the
+  Bash command Claude ran.
+- review-approve-archive: the commit grader is back. git runs via `~/.evalbin/git` (a copy of the real binary;
+  `/usr/bin/git` is an xcrun shim the sandbox blocks). Branch 1.00 with the round committed in 3/3; main 0.40
+  (it writes nothing before asking, so no commit either).
+- walkthrough-after-task: graders now read the walkthrough file on disk (Claude sometimes writes it with Bash);
+  main 0.17, branch 1.00, unchanged in substance. Phase-run also commits now that git works.
+- ui-kmp-screen: the fixture now has a legacy Wallet screen with a plain `Scaffold` and a bottom button in a
+  `Column`, and the prompt says "built like the Wallet screen" without naming the wrapper. main still found and
+  used `TembeaScaffold` with bars in its slots in 3/3 runs, so this case still doesn't separate the versions.
+- code-structure-signout 1.00 → 0.90 on the branch only because of the stronger judge (see variance).
+- The three projects had no changes to rules, skills, CLAUDE.md or preferences since 5 Dec; courier-mobile's
+  phase 12 walkthrough follows the adopted layout in practice. No changes were added or dropped.
+
+Known limits: subagents (scout, implementer, reviewer) don't get the eval environment note, so their own git
+calls still fail in the sandbox.
+
+---
+
+## First run, 2026-12-05 (superseded)
 
 Baseline: `main` at c279d7c. Branch: `derrick/suggestions-2026-12-05`. `--ablation none` (the preference
 cases copy the plugin-under-test's rules in their scaffold, so with/without says nothing; see `../README.md`).
