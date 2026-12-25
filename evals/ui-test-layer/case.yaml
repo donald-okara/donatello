@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: ui-test-layer
+description: Suggestion S2 (2026-12-15, from courier-mobile and TerraGo-Mobile). With the "UI tests" section in preferences/testing.md, a regression test for an off-by-one lockout (reported as something seen on screen, in a project that already has flow tests) goes at the lowest layer that catches it, a ViewModel test, not a flow test.
+tags: [ui-testing]
+context:
+  scaffold_script: fixture.sh
