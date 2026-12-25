@@ -102,6 +102,8 @@ class CheckoutRobot(private val compose: ComposeTestRule) {
 
 Maestro (on-device flows, usually under `.maestro/` or `<app>/maestro/`) reads the same tags when the app root sets `testTagsAsResourceId = true`, so a wording change doesn't break the device suite either.
 
+If the app root doesn't set it yet, add `Modifier.semantics { testTagsAsResourceId = true }` to the root composable that's already there (or wrap the content in a plain `Box` that carries only that modifier). Don't restructure the root while you're there: adding a `Surface`, theme or padding changes what the user sees, so it isn't a tags-only change even when another rule asks for it. Mention that gap in your report as a separate change instead.
+
 - Select the app's own elements with `id:` and the tag value (`tapOn: {id: "checkout_pay"}`, `assertVisible: {id: "checkout_error"}`), never with on-screen copy (`tapOn: "Pay"`). Add the tag to the screen in the same change if it's missing.
 - Text stays only for what the app doesn't own: seeded or fixture data (a name, a count from the scenario) and system UI (permission dialogs, the autofill sheet).
 - To check a value, pair `id:` with `containsDescendants: [{text: ...}]`. On a device the text sits on a child of the tagged node, so `id:` plus `text:` on one selector never matches.
@@ -124,7 +126,7 @@ Maestro (on-device flows, usually under `.maestro/` or `<app>/maestro/`) reads t
 
 - Run the class 3 times with `--rerun` (otherwise Gradle reports it up to date and skips it), with output in a scratch file outside the repo, then grep the log for failures: `./gradlew :<module>:testDebugUnitTest --tests "*<ClassName>" --rerun > <scratch>/run.log 2>&1`.
 - Break the feature on purpose (change the copy, drop the error branch), watch the test fail on the line you expect, then revert and check `git diff` is clean of the break.
-- Production changes are limited to tags and tag parameters. Never change behaviour to make a test pass.
+- Production changes are limited to tags, tag parameters and `testTagsAsResourceId`. Never change behaviour or looks to make a test pass, and don't fix unrelated rule gaps in the same change; list them instead.
 - Report the layer and why, the scenario, and what you broke.
 
 ## For reviewers
