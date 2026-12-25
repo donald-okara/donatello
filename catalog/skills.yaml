@@ -55,3 +55,9 @@
   ref: catalog/skills/compose-transient-messages
   summary: Show toasts or snackbars in a Compose Multiplatform app so they survive navigation, with ViewModels sending plain events that the Route maps to a message and a navigation.
   applies-to: [android]
+
+- id: ui-testing
+  source: donatello
+  ref: catalog/skills/ui-testing
+  summary: Write Compose UI tests and Maestro flows that last - lowest layer first, test tags in a <Screen>Tags object (Maestro selects them by id), one Robot per screen, named scenarios, no sleeps, meaningful assertions.
+  applies-to: [android]

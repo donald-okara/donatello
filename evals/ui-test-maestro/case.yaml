@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: ui-test-maestro
+description: Suggestion S1 (2026-12-25, from TerraGo-Mobile phase 15 and courier-mobile phase 13). With the ui-testing catalog skill installed, a new Maestro flow for the wrong-PIN error selects the app's elements by id (the existing UnlockTags values), exposes tags as resource ids, and adds a check that every flow id exists as a tag, in a project whose only flow still selects by copy.
+tags: [ui-testing, maestro]
+context:
+  scaffold_script: fixture.sh

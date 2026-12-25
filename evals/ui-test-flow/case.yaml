@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: ui-test-flow
+description: Suggestion S1 (2026-12-15, from courier-mobile and TerraGo-Mobile). With the ui-testing catalog skill installed, a UI test for the wrong-PIN error adds an UnlockTags object with <screen>_<element> tags, goes through a Robot, never sleeps, asserts the error copy, and changes production code only by tags.
+tags: [ui-testing]
+context:
+  scaffold_script: fixture.sh
