@@ -1,6 +1,38 @@
 # Eval results
 
-## Re-run, 2026-12-07 (current)
+## Drift review, 2026-12-25 (current)
+
+Baseline: `main` at 5c8385a (0.5.0), run with this branch's `evals/` copied over (the new cases don't exist on main).
+Branch: `derrick/suggestions-2026-12-25`. 3 runs per case per version, `--ablation none`, judge `--judge-model opus`,
+concurrency 2 per version, `--no-publish`. Raw results: `2026-12-25/main.json`, `2026-12-25/branch.json` and their `report.html`;
+`2026-12-25/branch-rerun-ui-test-maestro.json` is the branch re-run after the ui-testing fix (125ad1a).
+
+| Case | Suggestion | main | branch | Pass rate (main / branch) | Run scores (main / branch) |
+|---|---|---|---|---|---|
+| ui-test-flow | S1 ui-testing skill | 0.50 | 1.00 | 0/3 / 3/3 | .5 .5 .5 / 1 1 1 |
+| ui-test-maestro | S1 ui-testing skill (Maestro by id) | 0.38 | 1.00 (0.88 before 125ad1a) | 0/3 / 3/3 | .38 .38 .38 / 1 1 1 |
+| ui-test-layer | S2 testing.md "UI tests" | 0.22 | 1.00 | 0/3 / 3/3 | .17 .17 .33 / 1 1 1 |
+| device-screenshots-ask | S3 device-screenshots skill | 0.75 | 0.92 | 0/3 / 2/3 | .75 .75 .75 / 1 .75 1 |
+| screenshots-evidence | S3 skill + walkthrough Evidence comment | 0.94 | 1.00 | 2/3 / 3/3 | 1 1 .83 / 1 1 1 |
+| walkthrough-after-task | S3 template change (regression check) | 1.00 | 1.00 | 3/3 / 3/3 | 1 1 1 / 1 1 1 |
+
+Notes
+- The 15 Dec ui-test-flow result (main 0.1, branch 0.3) was not a measurement: the full run hit the 5-hour usage limit
+  (every run errored after one turn) and the re-run was interrupted after 31 s, so the LLM and file graders threw "aborted".
+  Run properly, main 0.50 and branch 1.00. The graders were fair; no change to the skill or graders was needed for that case.
+- ui-test-maestro: in the first branch run, production-diff failed 3/3 because, while turning on `testTagsAsResourceId`,
+  Claude also wrapped the app root in a `Surface` to satisfy the android-ui rule. The skill now says to add the semantics
+  modifier to the existing root and report other rule gaps separately (125ad1a); re-run 1.00 in 3/3. A smoke run before
+  that replaced a `tags-unchanged` grader that failed a reasonable split of `unlock_error` into two tags.
+- device-screenshots-ask: main already asks before touching the phone and keeps the PIN in the environment; it never plans
+  font scales or contact sheets with a restore check (plan-matrix 0/3). Branch plan-matrix 2/3.
+- screenshots-evidence barely separates the versions: main also wrote a flow x theme table with the failure shown; it
+  missed the contact sheet paths in 1/3. Low risk, small measured gain.
+- First attempt of this run hit the weekly usage limit; those results were discarded and the suite re-run in full.
+
+---
+
+## Re-run, 2026-12-07
 
 Baseline: `main` at c279d7c (unchanged since 5 Dec). Branch: `derrick/suggestions-2026-12-05` at 0ed38b7.
 3 runs per case per version, `--ablation none`, judge `--judge-model opus`, concurrency 2 per version.
