@@ -61,3 +61,9 @@
   ref: catalog/skills/ui-testing
   summary: Write Compose UI tests and Maestro flows that last - lowest layer first, test tags in a <Screen>Tags object (Maestro selects them by id), one Robot per screen, named scenarios, no sleeps, meaningful assertions.
   applies-to: [android]
+
+- id: device-screenshots
+  source: donatello
+  ref: catalog/skills/device-screenshots
+  summary: Run Maestro flows on a real device for each theme and font scale, build one contact sheet per flow for the PR, ask before touching the device and restore its settings after every run.
+  applies-to: [android]

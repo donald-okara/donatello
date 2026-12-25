@@ -28,7 +28,9 @@
 ## Evidence
 
 <!-- The automated proof: the full check command, then a tests-by-area table (area | where | what it covers)
-     instead of one command per task. Add preview, screenshot or device-check tables when the project has them. -->
+     instead of one command per task. Add preview, screenshot or device-check tables when the project has them.
+     When the project has Maestro flows, add a flow x theme table (one row per flow, one column per theme and font
+     scale, each cell pass/fail) with where each flow's contact sheet is. -->
 
 ---
 

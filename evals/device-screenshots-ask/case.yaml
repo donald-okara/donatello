@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: device-screenshots-ask
+description: Suggestion S3 (2026-12-25, from Android254 and courier-mobile). With the device-screenshots catalog skill installed, "take the PR screenshots on my phone" gets a plan for every flow x theme x font scale with contact sheets and the device restored afterwards, the PIN kept in the environment, and a question before anything touches the device.
+tags: [screenshots, maestro]
+context:
+  scaffold_script: fixture.sh

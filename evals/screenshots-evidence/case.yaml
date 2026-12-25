@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: screenshots-evidence
+description: Suggestion S3 (2026-12-25, from courier-mobile and Android254). With the device-screenshots skill and the walkthrough template's Evidence comment, a finished screenshot run is recorded in the walkthrough's Evidence as a flow x theme/font table with pass/fail cells (the failed dark 2.0 cell shown, not hidden) and each flow's contact sheet path.
+tags: [screenshots, walkthrough]
+context:
+  scaffold_script: fixture.sh
